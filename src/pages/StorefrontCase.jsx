@@ -1332,8 +1332,14 @@ function TightBody() {
           <Label>What I’d do first next time</Label>
           <p className="s2-lesson" style={{ marginTop: 16 }}>Design against the real catalogue from day one. That’s what exposed the pack problem.</p>
           <p className="s2-note">Built with Next.js and Capacitor, Stripe, a SwiftUI Live Activity, the WhatsApp Business API and Figma, connected to the store’s register.</p>
+{/* Dec 8 (owner): get the real app. Official Apple and Google badges, unaltered, 40 px tall; the short links
+              /ios and /android go to the store listings (set in the shop, so they can change without a republish). */}
+          <div className="s2-stores">
+            <a href="https://shop.labodegacalhoun.com/ios" target="_blank" rel="noopener noreferrer"><img src="/work/la-bodega-storefront/badge-appstore.svg" alt="Download on the App Store" width="120" height="40" /><span className="sr-only"> (opens in a new tab)</span></a>
+            <a href="https://shop.labodegacalhoun.com/android" target="_blank" rel="noopener noreferrer"><img src="/work/la-bodega-storefront/badge-googleplay.png" alt="Get it on Google Play" width="134" height="40" /><span className="sr-only"> (opens in a new tab)</span></a>
+            <a className="s2-stores__web" href="https://shop.labodegacalhoun.com" target="_blank" rel="noopener noreferrer">Or shop on the website ↗<span className="sr-only"> (opens in a new tab)</span></a>
+          </div>
           <nav className="s2-end" aria-label="Next">
-            <a href="https://shop.labodegacalhoun.com" target="_blank" rel="noopener noreferrer">Browse the store ↗<span className="sr-only"> (opens in a new tab)</span></a>
             <Link to="/projects/produce-kiosk">Next: Produce kiosk →</Link>
             <a href={`mailto:${SITE.email}`}>Get in touch</a>
           </nav>
@@ -1353,7 +1359,7 @@ export default function StorefrontCase() {
       <div><dt>Role</dt><dd>Product designer, end to end</dd></div>
       <div><dt>Team</dt><dd>Me and the owner · AI-assisted build</dd></div>
       <div><dt>Timeline</dt><dd>May – Nov 2026</dd></div>
-      <div><dt>Status</dt><dd>Live since Nov 23 · iOS, Android, web</dd></div>
+      <div><dt>Status</dt><dd>Live since Nov 23 · <a href="https://shop.labodegacalhoun.com/ios" target="_blank" rel="noopener noreferrer">App Store<span className="sr-only"> (opens in a new tab)</span></a> · <a href="https://shop.labodegacalhoun.com/android" target="_blank" rel="noopener noreferrer">Google Play<span className="sr-only"> (opens in a new tab)</span></a> · <a href="https://shop.labodegacalhoun.com" target="_blank" rel="noopener noreferrer">Web<span className="sr-only"> (opens in a new tab)</span></a></dd></div>
     </dl>
   )
   const meta = (

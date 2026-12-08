@@ -702,3 +702,12 @@ body:has(.sf2--dark) .site-nav a.nav-cta--contact { color: #5a0019; background: 
 .sf2 .s2-facts dt { font-family: var(--s2-mono); font-size: var(--s2-label); letter-spacing: .12em; text-transform: uppercase; color: var(--s2-ink-2); }
 .sf2 .s2-facts dd { margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: var(--s2-ink); }
 @media (max-width: 760px) { .sf2 .s2-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; } }
+
+/* Dec 8: store badges at the end of the storefront case. Badges keep their own artwork; only height and spacing here. */
+.sf2 .s2-stores { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 28px; }
+.sf2 .s2-stores img { display: block; height: 40px; width: auto; }
+.sf2 .s2-stores a { border-radius: 8px; }
+.sf2 .s2-stores a:focus-visible { outline: 2px solid var(--s2-ink); outline-offset: 3px; }
+.sf2 .s2-stores__web { font-size: 14px; color: var(--s2-ink-2); text-underline-offset: 3px; }
+.sf2 .s2-facts dd a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--s2-line); }
+.sf2 .s2-facts dd a:hover { text-decoration-color: currentColor; }
