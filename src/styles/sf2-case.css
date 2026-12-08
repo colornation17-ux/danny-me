@@ -683,3 +683,22 @@ body:has(.sf2--dark) .site-nav a.nav-cta--contact { color: #5a0019; background: 
 @media (max-width: 760px) { .sf2 .s2-motion--two { gap: 24px 12px; padding: 32px 12px; } .sf2 .s2-motion--two .s2-dev { --dev: min(200px, 42vw); } }
 /* Review, Nov 19: role, timeline and status under the title, before the motion hero (was order 3, after it). */
 .sf2.sf2--tight .s2-intro .s2-meta-first { order: 0; margin-top: 0; margin-bottom: 32px; }
+
+/* Dec 8 (owner: the gap under the site nav): the storefront case starts close to the nav; other case studies keep .cx 88px. */
+.cx.sf2 { padding-top: 32px; }
+.sf2 .s2-intro--v2 { padding-top: 0; }
+
+/* Dec 8 (owner): on phones the After launch screens swipe sideways instead of stacking 12 phones in a column.
+   Each phone takes about three quarters of the width, so the next one peeks in and says "swipe". */
+@media (max-width: 900px) {
+  .sf2 #after .s2-ba { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .sf2 #after .s2-ba::-webkit-scrollbar { display: none; }
+  .sf2 #after .s2-ba > figure { flex: 0 0 76%; scroll-snap-align: start; }
+}
+
+/* Dec 8 (owner: "structure and tight"): header facts as one scan line. Label over value, one rule on top, no per-line
+   dividers; four across on a computer, two by two on a phone. */
+.sf2 .s2-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(--s2-line); }
+.sf2 .s2-facts dt { font-family: var(--s2-mono); font-size: var(--s2-label); letter-spacing: .12em; text-transform: uppercase; color: var(--s2-ink-2); }
+.sf2 .s2-facts dd { margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: var(--s2-ink); }
+@media (max-width: 760px) { .sf2 .s2-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; } }

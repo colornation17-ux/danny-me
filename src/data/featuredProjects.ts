@@ -52,10 +52,10 @@ export const featuredProjects: FeaturedProjectCard[] = [
     title: 'La Bodega online store',
     role: 'Product designer',
     organization: 'La Bodega',
-    status: 'Production build · pre-launch',
+    status: 'Shipped · live on iOS, Android and web',
     timeline: 'May–Nov 2026',
     team: 'Web, iOS, Android',
-    date: 'Nov 18, 2026',
+    date: 'Dec 8, 2026',
     summary:
       'The store’s own bilingual delivery and pickup app, grown from a WhatsApp ordering pilot and local drivers.',
     metric: {

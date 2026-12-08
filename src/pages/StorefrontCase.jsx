@@ -382,7 +382,8 @@ const TIMELINE = [
   ['Jun – Aug', 'WhatsApp ordering, Lola and a shared staff inbox'],
   ['Sep – Oct', 'Paid delivery orders, and customers ordering again'],
   ['Oct', 'Known lists worked in chat; browsing didn’t'],
-  ['Nov', 'Approved on Google Play, held for launch; iPhone in App Store review; website browse-only'],
+  ['Nov', 'Live: iPhone app approved on the App Store Nov 23, Android on Google Play, ordering on the website'],
+  ['Late Nov', 'After launch: the customer decides when something goes wrong, register prices reach the app straight away, Google listings'],
 ]
 
 /** The backstage before the app: Lola collects, staff confirm. */
@@ -476,12 +477,13 @@ const CARD_STATES = [
 /** Crops are 2x phone captures; widths are a third of their pixels (two-thirds of phone size). */
 const SAME_PARTS = [['m-weight.png', 'Weight', 207], ['m-swap.png', 'If something’s out', 249], ['m-stepper.png', 'Quantity', 89], ['a-button.png', 'Primary button', 249]]
 
-const SECTIONS = [['opportunity', 'Already ordering'], ['channel', 'Own channel'], ['pilot', 'Pilot'], ['evidence', 'Why build'], ['design', 'Designing'], ['decisions', 'Decisions'], ['service', 'Service'], ['outcome', 'Status']]
+const SECTIONS = [['opportunity', 'Already ordering'], ['channel', 'Own channel'], ['pilot', 'Pilot'], ['evidence', 'Why build'], ['design', 'Designing'], ['decisions', 'Decisions'], ['service', 'Service'], ['after', 'After launch'], ['outcome', 'Status']]
 
 /* ---------- section bar: a slim line under the site header, never floating over a figure ---------- */
 function SectionNav() {
   const [on, setOn] = useState(false)
-  const LIST = TIGHT ? SECTIONS.filter(([id]) => id !== 'evidence') : SECTIONS
+  // Dec 8: the tight page merged Already ordering, Own channel and Pilot into Problem, and added After launch.
+  const LIST = TIGHT ? [['problem', 'Problem'], ['design', 'Designing'], ['decisions', 'Decisions'], ['service', 'Service'], ['after', 'After launch'], ['outcome', 'Status']] : SECTIONS.filter(([id]) => id !== 'after')
   const [at, setAt] = useState(LIST[0][0])
   const ref = useRef(null)
   useEffect(() => {
@@ -928,30 +930,47 @@ function TightBody() {
   const max = Math.max(...ASKS.map(([, n]) => n))
   return (
     <>
-      {/* 01 · they asked, and some were already doing it */}
-      <Chapter id="opportunity" n="01" label="Already ordering" title="Customers were already ordering, by text and through local drivers">
+      {/* 01 · problem (Dec 8, tightened from three chapters): the story strip, the pilot numbers and the limit stay open;
+          the timeline, both sketches, the tables, the market and the methods sit in one More. */}
+      <Chapter id="problem" n="01" label="Problem" title="Customers already ordered by text. WhatsApp hit a limit.">
         <div className="s2-wide st-block">
           <StoryStrip panels={STORY_OPEN} label="How customers were already ordering, in four panels" />
           <div className="st-coda">
             <blockquote className="st-quote"><p>“The apps don’t pay once you count the gas and the time.”</p><cite>A local cab driver · paraphrased</cite></blockquote>
             <p className="st-so">So the store set out to do the same, itself.</p>
           </div>
-          <More title="How the service grew, May to November">
+        </div>
+        <div className="s2-wide s2-block">
+          <Label>The pilot · orders by WhatsApp</Label>
+          <div style={{ marginTop: 16 }}><div className="s2-results">
+            <div><b>$1,800</b><span>a month from WhatsApp orders</span><em>Sep and Oct 2026, before the app</em></div>
+            <div><b>$58</b><span>average delivery order, 22 of them</span><em>Against a $28 register basket</em></div>
+            <div><b>5</b><span>customers ordered delivery again</span><em>A pilot signal, not a retention rate</em></div>
+          </div>
+          <p className="s2-note">Reported pilot figures: a small group, and staff helped with every order.</p></div>
+        </div>
+        <div className="s2-wide s2-block s2-side">
+          <div className="s2-panel"><Screen src="search-results.jpg" base={HQ} alt="Search results with product photos and the price per pound" /></div>
+          <div>
+            <Label>The limit</Label>
+            <blockquote className="s2-quote" lang="es" style={{ marginTop: 16 }}>¿A cómo tiene la libra de carne chamorro?<span lang="en">How much is a pound of beef shank?</span></blockquote>
+            <div className="st-stats">
+              <div><b>93 of 95</b><span>price questions still needed staff</span></div>
+              <div><b>1 in 4</b><span>waited over 14 hours</span></div>
+            </div>
+            <p className="s2-muted">The answer was browsing: the price per pound on the screen, without asking.</p>
+          </div>
+        </div>
+        <div className="s2-col s2-block"><p>Instacart offered to list the store for 12–16% of every order. The store built its own channel and kept the customer.</p></div>
+        <div className="s2-wide">
+          <More title="How the service grew, how the pilot worked, the marketplace offer, and the methods">
             <ol className="s2-rail" aria-label="Service evolution, May to November 2026">
               {TIMELINE.map(([when, what]) => <li key={when + what}><b>{when}</b>{what}</li>)}
             </ol>
-          </More>
-        </div>
-      </Chapter>
-
-      {/* 02 · a marketplace, or its own channel */}
-      <Chapter id="channel" n="02" label="Own channel" title="A marketplace, or the store’s own channel">
-        <div className="s2-col"><p>Instacart offered to list the store for 12–16% of every order: $7–9 on a $58 basket.</p></div>
-        <div className="s2-wide s2-block">
-          <SketchR d={SK_FORK} m={SK_FORK_M} />
+            <div style={{ margin: '32px 0' }}><SketchR d={SK_PILOT} m={SK_PILOT_M} /></div>
+            <SketchR d={SK_FORK} m={SK_FORK_M} />
           <p className="s2-note">No commission isn’t no cost: card fees, software and packing stay with the store, and one person builds it.</p>
-          <More title="The three routes compared, who else sells groceries in Calhoun, and the local market">
-            <div className="s2-table-wrap" style={{ marginBottom: 24 }}>
+            <div style={{ marginTop: 32 }}><div className="s2-table-wrap" style={{ marginBottom: 24 }}>
               <table className="s2-table">
                 <thead><tr><th></th><th>Cost to the store</th><th>Who does the work</th><th>Decision</th></tr></thead>
                 <tbody>{ROUTES.map((r) => <tr key={r[0]} className={r[3] === 'Chosen' ? 'is-us' : ''}>{r.map((x, i) => (i === 0 ? <th key={i} scope="row">{x}</th> : <td key={i}>{x}</td>))}</tr>)}</tbody>
@@ -968,40 +987,8 @@ function TightBody() {
               <li><b>22%</b> speak Spanish at home; 13.8% speak English less than very well.</li>
               <li><b>56%</b> of Hispanic adults use WhatsApp, against 26% of all US adults.</li>
             </ul>
-            <p className="s2-note">Sources: each app’s Calhoun listings and its offer to the store; US Census ACS 2020–2024; Pew Research Center, 2026.</p>
-          </More>
-        </div>
-      </Chapter>
-
-      {/* 03 · the pilot, what it earned, and where it stopped */}
-      <Chapter id="pilot" n="03" label="Pilot" title="Orders by WhatsApp: it paid, and hit a limit">
-        <div className="s2-col">
-          <p>Before building anything, the store took orders by WhatsApp. We automated collection, not acceptance: stock changes, and meat is weighed to order.</p>
-        </div>
-        <div className="s2-wide s2-block"><SketchR d={SK_PILOT} m={SK_PILOT_M} /></div>
-        <div className="s2-wide s2-block">
-          <div className="s2-results">
-            <div><b>$1,800</b><span>a month from WhatsApp orders</span><em>Sep and Oct 2026, before the app</em></div>
-            <div><b>$58</b><span>average delivery order, 22 of them</span><em>Against a $28 register basket</em></div>
-            <div><b>5</b><span>customers ordered delivery again</span><em>A pilot signal, not a retention rate</em></div>
-          </div>
-          <p className="s2-note">Reported pilot figures: a small group, and staff helped with every order.</p>
-        </div>
-        <div className="s2-wide s2-block s2-side">
-          <div className="s2-panel"><Screen src="search-results.jpg" base={HQ} alt="Search results with product photos and the price per pound" /></div>
-          <div>
-            <Label>The limit</Label>
-            <blockquote className="s2-quote" lang="es" style={{ marginTop: 16 }}>¿A cómo tiene la libra de carne chamorro?<span lang="en">How much is a pound of beef shank?</span></blockquote>
-            <div className="st-stats">
-              <div><b>93 of 95</b><span>price questions still needed staff</span></div>
-              <div><b>1 in 4</b><span>waited over 14 hours</span></div>
-            </div>
-            <p className="s2-muted">The answer was browsing: the price per pound on the screen, without asking.</p>
-          </div>
-        </div>
-        <div className="s2-wide">
-          <More title="What customers asked, why WhatsApp alone wasn’t enough, and the methods">
-            <div className="s2-research" style={{ marginBottom: 32 }}>
+            <p className="s2-note">Sources: each app’s Calhoun listings and its offer to the store; US Census ACS 2020–2024; Pew Research Center, 2026.</p></div>
+            <div style={{ marginTop: 32 }}><div className="s2-research" style={{ marginBottom: 32 }}>
               <div>
                 <Label>What customers asked</Label>
                 <p className="s2-muted">25 of 66 hand-coded threads (Aug 4 – Sep 2) were about shopping; 19 asked a price or “do you have…?”.</p>
@@ -1028,43 +1015,27 @@ function TightBody() {
                   <tr><td>Competitor walk-throughs</td><td>23 grocery sites and apps</td><td>Oct</td></tr>
                 </tbody>
               </table>
-            </div>
-          </More>
-        </div>
-        <div className="s2-wide s2-block">
-          <ul className="s2-access" aria-label="Who can order">
+            </div></div>
+            <ul className="s2-access" aria-label="Who can order">
             <li><b>Help stays</b>Customers can still order by message, with staff help.</li>
             <li><b>No card needed</b>Cash customers top up store credit at the register.</li>
             <li><b>EBT</b>Online EBT is pending approval; in the store it works as before.</li>
           </ul>
+          </More>
         </div>
       </Chapter>
 
       {/* 04 · designing */}
-      <Chapter id="design" n="04" label="Designing" title="What the app had to get right">
+      <Chapter id="design" n="02" label="Designing" title="What the app had to get right">
         <div className="s2-col">
           <p>Prices and stock come from the register. Meat and produce are priced after weighing. Most chats are in Spanish. Beer needs a 21+ check.</p>
         </div>
-        <div className="s2-wide s2-block">
-          <div className="dz-split">
-            <div>
-              <div className="s2-step"><Label>1 of 3</Label><h3 className="s2-h3">What I took, and five directions</h3>
-                <p className="s2-muted">Seven ideas from other apps made it in, each answering a frustration from the research. Then five directions with the same content: D won, the store’s painted signs with product photos.</p></div>
-              <More title="What happened to each direction"><DirTable /></More>
-            </div>
-            <Board src="p-directions.jpg" alt="Directions A to E on a phone, same carne asada content: A cut-out food on cream, B halftone print, C painted signs, D signs with photos and a printed deal block, E a fuller single-brand take" cap="Directions A–E, same content. D was picked." />
-          </div>
-          <div className="s2-refs dz-refs">
-            {REFS.map(([src, app]) => (
-              <figure key={src}><a href={`${F}/${src}?v=${V}`} target="_blank" rel="noopener noreferrer"><img src={`${F}/${src}?v=${V}`} alt={`${app} reference screen`} loading="lazy" /></a><figcaption><b>{app}</b>{REFS_SHORT[src]}</figcaption></figure>
-            ))}
-          </div>
-        </div>
+        {/* Dec 8, tightened: the Oct 24 reset leads; directions, references, flows and foundations sit in panels. */}
         <div className="s2-wide s2-block">
           <div className="dz-split">
           <div>
-          <div className="s2-step"><Label>2 of 3</Label><h3 className="s2-h3">The Oct 24 reset</h3>
-            <p className="s2-muted">The Oct 6 screens were a web catalogue squeezed onto a phone. I archived three weeks of work and redrew every flow phone-first.</p></div>
+          <div className="s2-step"><Label>The reset · Oct 24</Label><h3 className="s2-h3">A catalogue on a phone, redrawn phone-first</h3>
+            <p className="s2-muted">I archived three weeks of work and redrew every flow for the phone.</p></div>
           <div className="s2-ba-notes">
             <p><span className="s2-pin">1</span><span><b>Navigation.</b> The sidebar took a third of the screen; chips give it back.</span></p>
             <p><span className="s2-pin">2</span><span><b>Picking.</b> Tiny tiles became photo cards with the price per pound.</span></p>
@@ -1077,18 +1048,35 @@ function TightBody() {
             <figure><Label>Shipped · meat aisle, department chips</Label><Screen src="aisle-meat.jpg" base={HQ} alt="Shipped Meat and Seafood aisle: category chips and large product cards with prices by the pound"><span className="s2-pin" style={{ left: '2%', top: '14%' }}>1</span><span className="s2-pin" style={{ left: '44%', top: '34%' }}>2</span></Screen></figure>
           </div>
           </div>
-          <div className="dz-split" style={{ marginTop: 48 }}>
-            <div className="s2-step"><Label>Flows</Label>
-              <p className="s2-muted" style={{ marginTop: 10 }}>Seven flows, each with its failure branches, drawn from the shopper’s, the staff’s and the payment’s side.</p></div>
-            <Board src="p-flow-sides.jpg" alt="One order from three sides: what the shopper sees, what staff do on the handheld and at the register, and what happens to the payment hold and final charge" cap="One order, three sides: shopper, staff, payment." />
+          <More title="Where it started: seven ideas from other apps, and five directions">
+            <p className="s2-muted">Seven ideas from other apps made it in, each answering a frustration from the research. Then five directions with the same content: D won, the store’s painted signs with product photos.</p>
+            <div style={{ margin: '24px 0' }}><Board src="p-directions.jpg" alt="Directions A to E on a phone, same carne asada content: A cut-out food on cream, B halftone print, C painted signs, D signs with photos and a printed deal block, E a fuller single-brand take" cap="Directions A–E, same content. D was picked." /></div>
+            <div className="s2-refs dz-refs">
+            {REFS.map(([src, app]) => (
+              <figure key={src}><a href={`${F}/${src}?v=${V}`} target="_blank" rel="noopener noreferrer"><img src={`${F}/${src}?v=${V}`} alt={`${app} reference screen`} loading="lazy" /></a><figcaption><b>{app}</b>{REFS_SHORT[src]}</figcaption></figure>
+            ))}
           </div>
-          <More title="Where things live, the sitemap, the find-a-product flow and the Oct 24 wireframes"><TightIA sitemap /></More>
+            <div style={{ marginTop: 24 }}><DirTable /></div>
+          </More>
+          <More title="Flows: one order from three sides, where things live, and the sitemap">
+            <div style={{ marginBottom: 32 }}><Board src="p-flow-sides.jpg" alt="One order from three sides: what the shopper sees, what staff do on the handheld and at the register, and what happens to the payment hold and final charge" cap="One order, three sides: shopper, staff, payment." /></div>
+            <TightIA sitemap />
+          </More>
         </div>
         <div className="s2-wide s2-block" id="design-system">
-          <div className="s2-step"><Label>3 of 3</Label><h3 className="s2-h3">The design system</h3>
-            <p className="s2-muted">Figma variables feed the app’s styles; 27 shared components build every screen.</p></div>
+          <div className="s2-step"><Label>The design system</Label><h3 className="s2-h3">27 shared components build every screen</h3>
+            <p className="s2-muted">Figma variables feed the app’s styles.</p></div>
           <div className="s2-panel s2-sys">
-            <div className="s2-sys__found">
+            <Label>Product card · four states · English and Spanish</Label>
+            <div className="s2-comp" style={{ marginTop: 20 }}>
+              {CARD_STATES.map(([src, name, alt]) => <figure key={src}><img src={`${F}/ds3/${src}?v=${V}`} width="121" alt={alt} loading="lazy" /><figcaption>{name}</figcaption></figure>)}
+              <span className="s2-vr" aria-hidden="true" />
+              <figure lang="es"><img src={`${F}/ds3/card-es.png?v=${V}`} width="121" alt="Spanish card: Chile serrano, Serrano Peppers underneath, Ahorra $0.48" loading="lazy" /><figcaption>Español</figcaption></figure>
+            </div>
+            <div className="s2-parts">{SAME_PARTS.map(([src, name, w]) => <figure key={src}><img src={`${F}/ds2/${src}?v=${V}`} width={w} alt={name} loading="lazy" /><figcaption>{name}</figcaption></figure>)}</div>
+          </div>
+          <More title="Foundations: colour, type, spacing and radius">
+            <div className="s2-panel s2-sys"><div className="s2-sys__found">
               <div><Label>Colour</Label><ul className="s2-sys__sw">{DS_COLOURS.map(([n, hex, use]) => <li key={n}><i style={{ background: hex }} /><b>{n}</b><span>{use}</span><code>{hex}</code></li>)}</ul></div>
               <div>
                 <Label>Type</Label>
@@ -1099,16 +1087,8 @@ function TightBody() {
               </div>
               <div><Label>Space · tap</Label><ul className="s2-sys__space">{DS_SPACE.map((n) => <li key={n}><i style={{ width: n * 3 }} />{n}</li>)}<li className="is-tap"><i />48 tap target</li></ul></div>
               <div><Label>Radius</Label><ul className="s2-sys__rad">{DS_RADIUS.map((n) => <li key={n}><i style={{ borderRadius: n }} />{n}</li>)}<li><i style={{ borderRadius: 999 }} />full</li></ul></div>
-            </div>
-            <div className="s2-sys__rule" />
-            <Label>Product card · four states · English and Spanish</Label>
-            <div className="s2-comp" style={{ marginTop: 20 }}>
-              {CARD_STATES.map(([src, name, alt]) => <figure key={src}><img src={`${F}/ds3/${src}?v=${V}`} width="121" alt={alt} loading="lazy" /><figcaption>{name}</figcaption></figure>)}
-              <span className="s2-vr" aria-hidden="true" />
-              <figure lang="es"><img src={`${F}/ds3/card-es.png?v=${V}`} width="121" alt="Spanish card: Chile serrano, Serrano Peppers underneath, Ahorra $0.48" loading="lazy" /><figcaption>Español</figcaption></figure>
-            </div>
-            <div className="s2-parts">{SAME_PARTS.map(([src, name, w]) => <figure key={src}><img src={`${F}/ds2/${src}?v=${V}`} width={w} alt={name} loading="lazy" /><figcaption>{name}</figcaption></figure>)}</div>
-          </div>
+            </div></div>
+          </More>
           <More title="How the card behaves">
             <p>“Sold out today” shows on the card in the aisle, so nobody adds what the store can’t pack. If an item sells out after it’s in the cart, the cart offers a replacement. The aisle, search, the weekly flyer, the product page and the cart all use this card.</p>
             <p>The shopper’s language decides which name leads; the other stays underneath. Search matches either name, so “serrano peppers” and “chile serrano” find the same item.</p>
@@ -1117,7 +1097,7 @@ function TightBody() {
       </Chapter>
 
       {/* 05 · decisions */}
-      <Chapter id="decisions" n="05" label="Decisions" title="Three decisions, each with what it cost">
+      <Chapter id="decisions" n="03" label="Decisions" title="Three decisions, each with what it cost">
         <div className="s2-wide">
           <section className="s2-decision s2-chain" aria-labelledby="d1">
             <div>
@@ -1139,7 +1119,7 @@ function TightBody() {
                 <dt className="s2-label">We saw</dt><dd>Shoppers want the meat price before paying.</dd>
                 <dt className="s2-label">We chose</dt><dd>Pick a weight, not fixed-price packs that drift from the register.</dd>
                 <dt className="s2-label">We built</dt><dd>A card hold of the estimate plus 15%; the register charges the packed weight and releases the rest.</dd>
-                <dt className="s2-label">Then</dt><dd>A hold bigger than the estimate is one more thing to explain. For launch the owner chose to charge the estimate once and refund what comes in lighter. The hold stays built, one setting away.</dd>
+                <dt className="s2-label">Then</dt><dd>A hold bigger than the estimate is one more thing to explain. For launch the owner chose to charge instead. Since Nov 23 checkout charges the estimate plus 10%, so a heavier cut is covered, and refunds what comes in lighter.</dd>
                 <dt className="s2-label">Checkout says</dt><dd>
                   <p className="s2-copy">“Meat and produce are weighed when packed. If they come to less, we refund the difference to your card.”</p></dd>
                 <dt className="s2-label">Not known yet</dt><dd>Whether shoppers read it that way: it hasn’t been tested with shoppers.</dd>
@@ -1178,7 +1158,7 @@ function TightBody() {
       </Chapter>
 
       {/* 06 · service */}
-      <Chapter id="service" n="06" label="Service" title="When something goes wrong, and the details">
+      <Chapter id="service" n="04" label="Service" title="When something goes wrong, and the details">
         <div className="s2-wide">
           <div className="s2-ba" style={{ '--n': 3 }}>
             <figure><Label>Sold out before checkout</Label><Screen src="sold-out.jpg" base={HQ} alt="Ataulfo Mangos sold out while you were shopping: use Ripe Papaya instead, or remove mangos" /><figcaption>A replacement is ready before anything is paid.</figcaption></figure>
@@ -1198,7 +1178,8 @@ function TightBody() {
               <figure className="is-up"><Screen video="d-pass.mp4" poster="d-pass-poster.jpg" alt="Apple Wallet pass updating from 180 to 222 points, reward ready" /><figcaption>In Apple Wallet</figcaption></figure>
             </div>
           </div>
-          <div className="s2-block">
+          <More title="Motion and more screens: one way to say done, the opening, the Lock Screen and points">
+            <div style={{ marginBottom: 32 }}>
             <div className="s2-step"><Label>Motion</Label><h3 className="s2-h3">One way to say done, built once</h3>
               <p className="s2-muted">One wait, one stamp, one haptic, for every finished task. Recorded from the app.</p></div>
             {/* Review, Nov 19: two examples show the shared pattern; the other four sit under More so motion doesn't
@@ -1208,7 +1189,6 @@ function TightBody() {
               <figure><Screen video="motion-placed.mp4" poster="motion-placed-poster.jpg" base={HQ} alt="Order placed: Place order, then Payment approved and Sending order to the store check off, the stamp lands on the order page, then Lola takes its place" /><figcaption><b>Order placed</b></figcaption></figure>
             </div>
           </div>
-          <More title="More screens and motion: four more moments of done, the opening, the Lock Screen and points">
             <div className="s2-motion s2-motion--more">
               <figure><Screen video="motion-cardsaved.mp4" poster="motion-cardsaved-poster.jpg" base={HQ} alt="Card saved: the button rounds into a disc, a ring circles while it saves, the stamp blooms, Card saved" /><figcaption><b>Card saved</b>Same stamp, from a button</figcaption></figure>
               <figure><Screen video="motion-alerts.mp4" poster="motion-alerts-poster.jpg" base={HQ} alt="Alerts on: Turn on all becomes a wait ring where it was tapped, the stamp blooms, Order updates and deals are on, then the sheet closes" /><figcaption><b>Alerts on</b>Same stamp, in a sheet</figcaption></figure>
@@ -1226,25 +1206,127 @@ function TightBody() {
         </div>
       </Chapter>
 
-      {/* 07 · status */}
-      <Chapter id="outcome" n="07" label="Status" title="Where it stands">
+      {/* 07 · after launch (Dec 8, tightened): four stories, each a headline, two lines and the app's own screens.
+          Screens: live shop captured Dec 8 (iPhone, 797 pt content + 47 pt status strip) and built Figma frames. */}
+      <Chapter id="after" n="05" label="After launch" title="What the first weeks showed, and what changed">
         <div className="s2-wide">
-          <div className="s2-three">
-            <div><h3>Release status</h3><ul>
-              <li>iPhone app in App Store review, submitted Nov 10.</li>
-              <li>Android approved on Google Play, held for launch.</li>
-              <li><a href="https://shop.labodegacalhoun.com" target="_blank" rel="noopener noreferrer">The website</a> is browse-only until launch.</li>
-            </ul></div>
-            <div><h3>Verified so far</h3><ul>
-              <li>Test orders: delivery, pickup, scheduled, a declined card, every status, a cancellation.</li>
-              <li>That shows it works, not that customers understand it.</li>
-            </ul></div>
-            <div><h3>Next validation</h3><ul>
-              <li><b>Can customers order?</b> Checkout completion, with and without weighed items.</li>
-              <li><b>Do they get the price?</b> Shoppers explain the hold.</li>
-              <li><b>Can the store keep up?</b> Orders ready on time, and the swaps it took.</li>
-            </ul></div>
-          </div>
+          <section className="s2-decision s2-decision--side" aria-labelledby="al1">
+            <div className="s2-chain s2-chain--text"><div>
+              <Label>1 · Nov 14 – Dec 4</Label>
+              <h3 id="al1" className="s2-h3">Prices match the register, by themselves</h3>
+              <dl>
+                <dt className="s2-label">We saw</dt><dd>Checkout came out 56 cents off the register, and weekly deals were copied in by hand.</dd>
+                <dt className="s2-label">We changed</dt><dd>Checkout prices like the register, and a price saved there reaches every screen.</dd>
+              </dl>
+            </div></div>
+            <div className="s2-ia" aria-label="Before: app checkout and register totals differed. Now: one price saved at the register updates the app and website, the in-store TV and all five registers">
+              <div className="s2-ia__row"><Label>Before</Label><div className="s2-flow">
+                <div className="s2-node"><b>App checkout</b><span>Delivery fee, no tax</span></div>
+                <span className="s2-arrow" aria-hidden="true">≠</span>
+                <div className="s2-node"><b>Register</b><span>+$0.56</span></div>
+              </div></div>
+              <div className="s2-ia__row"><Label>Now</Label><div className="s2-flow">
+                <div className="s2-node is-us"><b>Register</b><span>Price or deal saved</span></div>
+                <span className="s2-arrow" aria-hidden="true">→</span>
+                <div className="s2-node"><b>App and website</b><span>Same total, to the cent</span></div>
+                <div className="s2-node"><b>In-store TV</b><span>Deals board</span></div>
+                <div className="s2-node"><b>All 5 registers</b><span>Ring it up</span></div>
+              </div></div>
+            </div>
+          </section>
+
+          <section className="s2-decision s2-decision--side" aria-labelledby="al2">
+            <div className="s2-chain s2-chain--text"><div>
+              <Label>2 · Nov 23</Label>
+              <h3 id="al2" className="s2-h3">When something goes wrong, the customer decides</h3>
+              <dl>
+                <dt className="s2-label">We saw</dt><dd>A declined card, items out, a late order: each one meant staff phoning.</dd>
+                <dt className="s2-label">We changed</dt><dd>The order screen asks, and the customer picks.</dd>
+              </dl>
+              <div className="s2-ba-notes" style={{ gridTemplateColumns: 'minmax(0, 1fr)', gap: 12, marginTop: 20 }}>
+                <p><span className="s2-pin">1</span><span>Card declined: the order stays; they add a card.</span></p>
+                <p><span className="s2-pin">2</span><span>Known shoppers can pay at pickup.</span></p>
+                <p><span className="s2-pin">3</span><span>Running late: keep it, move it, or cancel.</span></p>
+              </div>
+            </div></div>
+            <div className="s2-ba" style={{ '--n': 3 }}>
+              <figure><Label>Card declined</Label><Screen src="afn-card-problem.jpg" base={HQ} alt="Order confirmed, then a sheet: Visa ending 4242 was declined, nothing was charged; use another card or call the store; Add a card $16.38"><span className="s2-pin" style={{ left: '2%', top: '62%' }}>1</span></Screen></figure>
+              <figure><Label>Pay at pickup</Label><Screen src="afn-pay-at-pickup.jpg" base={HQ} alt="Pickup order with a card problem: a known shopper can pay at pickup within 2 hours"><span className="s2-pin" style={{ left: '2%', top: '78%' }}>2</span></Screen></figure>
+              <figure><Label>Running late</Label><Screen src="afn-running-late.jpg" base={HQ} alt="We're running late: ready by 5:15 pm, not 4:45 pm; keep my order, pick a new time, or cancel the order"><span className="s2-pin" style={{ left: '2%', top: '55%' }}>3</span></Screen></figure>
+            </div>
+          </section>
+
+          <section className="s2-decision s2-decision--side" aria-labelledby="al3">
+            <div className="s2-chain s2-chain--text"><div>
+              <Label>3 · Nov 24 – Dec 7</Label>
+              <h3 id="al3" className="s2-h3">The offer moved to the top of Home</h3>
+              <dl>
+                <dt className="s2-label">We saw</dt><dd>Week one: 46 opened the app and 2 ordered. The free delivery sat at the bottom of Home.</dd>
+                <dt className="s2-label">We changed</dt><dd>It leads Home, Lola offers it once, and every app link counts its source.</dd>
+              </dl>
+              <ul aria-label="First week in the app, Nov 24 to 29" style={{ listStyle: 'none', padding: 0, margin: '20px 0 0', display: 'grid', gap: 8 }}>
+                {[['Opened the app', 46], ['Added something', 12], ['Signed in', 9], ['Started checkout', 6], ['Ordered', 2]].map(([t, n]) => (
+                  <li key={t} style={{ display: 'grid', gridTemplateColumns: '120px minmax(0, 1fr) 28px', gap: 10, alignItems: 'center', fontSize: 13 }}>
+                    <span>{t}</span>
+                    <span style={{ height: 8, borderRadius: 4, background: 'var(--s2-line)' }}><span style={{ display: 'block', height: '100%', width: `${(n / 46) * 100}%`, borderRadius: 4, background: 'var(--s2-cherry)' }} /></span>
+                    <b style={{ fontWeight: 550, textAlign: 'right' }}>{n}</b>
+                  </li>
+                ))}
+              </ul>
+              <div className="s2-ba-notes" style={{ gridTemplateColumns: 'minmax(0, 1fr)', gap: 12, marginTop: 20 }}>
+                <p><span className="s2-pin">1</span><span>Before: nothing about free delivery up top.</span></p>
+                <p><span className="s2-pin">2</span><span>Now: free delivery leads Home.</span></p>
+                <p><span className="s2-pin">3</span><span>Lola offers it once, on the phone website.</span></p>
+              </div>
+            </div></div>
+            <div className="s2-ba" style={{ '--n': 3 }}>
+              <figure><Label>Before · Nov 28</Label><Screen src="afn-home-before.jpg" base={HQ} alt="Home for a new visitor before: At your door in 30 min, Popular at La Bodega; the free first delivery is only in a card near the bottom"><span className="s2-pin" style={{ left: '3%', top: '22%' }}>1</span></Screen></figure>
+              <figure><Label>Now · Home</Label><Screen src="afn-home-after.jpg" base={HQ} alt="Home now: Our holiday gift to you, Free delivery on your first app order, Get the app"><span className="s2-pin" style={{ left: '3%', top: '24%' }}>2</span></Screen></figure>
+              <figure><Label>Now · Lola, once</Label><Screen src="afn-lola-popup.jpg" base={HQ} alt="Live pop-up on the phone website: Our holiday gift to you, $0 delivery, Free delivery on your first app order, Unlock your exclusive savings, $5 off every $200, Open the app, Skip free delivery"><span className="s2-pin" style={{ left: '5%', top: '52%' }}>3</span></Screen></figure>
+            </div>
+          </section>
+
+          <section className="s2-decision s2-decision--side" aria-labelledby="al4">
+            <div className="s2-chain s2-chain--text"><div>
+              <Label>4 · Nov 28 – Dec 7</Label>
+              <h3 id="al4" className="s2-h3">Four times the products broke search</h3>
+              <dl>
+                <dt className="s2-label">We saw</dt><dd>Once Google could read the shop, it grew from 370 products to 1,379. Search picked near matches: “sugar” showed salt.</dd>
+                <dt className="s2-label">We changed</dt><dd>One type per product, names in three languages, new departments. 238 of 238 search checks pass.</dd>
+              </dl>
+              <ul aria-label="Products in the shop" style={{ listStyle: 'none', padding: 0, margin: '20px 0 0', display: 'grid', gap: 8 }}>
+                {[['Nov 28', 368], ['Nov 29', 488], ['Nov 30', 1047], ['Dec 1', 1379]].map(([t, n]) => (
+                  <li key={t} style={{ display: 'grid', gridTemplateColumns: '120px minmax(0, 1fr) 44px', gap: 10, alignItems: 'center', fontSize: 13 }}>
+                    <span>{t}</span>
+                    <span style={{ height: 8, borderRadius: 4, background: 'var(--s2-line)' }}><span style={{ display: 'block', height: '100%', width: `${(n / 1379) * 100}%`, borderRadius: 4, background: 'var(--s2-cherry)' }} /></span>
+                    <b style={{ fontWeight: 550, textAlign: 'right' }}>{n.toLocaleString('en-US')}</b>
+                  </li>
+                ))}
+              </ul>
+              <div className="s2-ba-notes" style={{ gridTemplateColumns: 'minmax(0, 1fr)', gap: 12, marginTop: 20 }}>
+                <p><span className="s2-pin">1</span><span>Pantry split into four departments.</span></p>
+                <p><span className="s2-pin">2</span><span>“harina”: wheat, corn masa and atta flour.</span></p>
+                <p><span className="s2-pin">3</span><span>“sugar”: sugar first, not salt.</span></p>
+              </div>
+            </div></div>
+            <div className="s2-ba" style={{ '--n': 3 }}>
+              <figure><Label>Departments</Label><Screen src="afn-shop.jpg" base={HQ} alt="Shop by department: Meat and Seafood, Produce, Indian groceries, Pantry, Sauces and Spices, Canned Goods, Baking and Cooking, Drinks, Snacks, Dairy and Eggs, Frozen, Tortillas and Bakery, with item counts"><span className="s2-pin" style={{ left: '50%', top: '29%' }}>1</span></Screen></figure>
+              <figure><Label>“harina”</Label><Screen src="afn-search-harina.jpg" base={HQ} alt="Search harina: 28 results, wheat flour, corn masa flour, P.A.N. white corn meal and atta flour"><span className="s2-pin" style={{ left: '3%', top: '22%' }}>2</span></Screen></figure>
+              <figure><Label>“sugar”</Label><Screen src="afn-search-sugar.jpg" base={HQ} alt="Search sugar: 9 results, cane sugar and granulated sugar"><span className="s2-pin" style={{ left: '3%', top: '22%' }}>3</span></Screen></figure>
+            </div>
+          </section>
+          <p className="s2-note">First weeks, small numbers: some early iPhone users were Apple’s reviewers. Clues, not proof.</p>
+        </div>
+      </Chapter>
+
+      {/* 08 · where it stands: three lines, then the lesson and the way out. */}
+      <Chapter id="outcome" n="06" label="Status" title="Where it stands">
+        <div className="s2-wide">
+          <ul className="s2-list">
+            <li><b>Live since Nov 23</b> on the App Store, Google Play and <a href="https://shop.labodegacalhoun.com" target="_blank" rel="noopener noreferrer">the website</a>.</li>
+            <li><b>39 people signed in online</b> by Dec 8: 17 in the app, 25 on the website.</li>
+            <li><b>Next to measure:</b> checkouts that finish, refunds after weighing, and searches that find nothing.</li>
+          </ul>
         </div>
         <div className="s2-wide s2-block">
           <Label>What I’d do first next time</Label>
@@ -1264,18 +1346,21 @@ function TightBody() {
 export default function StorefrontCase() {
   const max = Math.max(...ASKS.map(([, n]) => n))
   /** Tight page: role, timeline and status, shown under the title, before the motion hero (review, Nov 19). */
+  /** Tight page header facts (Dec 8, owner: "structure and tight"): four one-line facts under one rule, so they scan
+      left to right like a spec line, not a three-column table. Results stay in the chapters. */
   const tightMeta = (
-    <div className="s2-meta">
-      <div><Label>Role</Label><ul><li>Product designer, end to end: research, service design, UI, design system, front-end build</li><li>AI-assisted build under my design ownership; the owner made the final calls</li></ul></div>
-      <div><Label>Timeline</Label><ul><li>Service: May – Nov 2026</li><li>App: Aug – Nov 2026</li></ul></div>
-      <div><Label>Status</Label><ul><li>iPhone in App Store review</li><li>Android approved, held for launch</li></ul></div>
-    </div>
+    <dl className="s2-facts">
+      <div><dt>Role</dt><dd>Product designer, end to end</dd></div>
+      <div><dt>Team</dt><dd>Me and the owner · AI-assisted build</dd></div>
+      <div><dt>Timeline</dt><dd>May – Nov 2026</dd></div>
+      <div><dt>Status</dt><dd>Live since Nov 23 · iOS, Android, web</dd></div>
+    </dl>
   )
   const meta = (
           <div className="s2-meta">
             <div><Label>Role</Label><ul><li>Product designer: research, service design, UI, design system, front-end build</li><li>The owner set the business rules and made the final picks</li><li>AI-assisted implementation, under my design ownership</li></ul></div>
-            <div><Label>Timeline</Label><ul><li>Service: May – Nov 2026</li><li>Storefront build: Aug – Nov 2026</li><li>Shopper testing next</li></ul></div>
-            <div><Label>Status</Label><ul><li>iPhone app in App Store review</li><li>Approved on Google Play, held for launch</li><li>Website browse-only; orders on test payments until launch</li></ul></div>
+            <div><Label>Timeline</Label><ul><li>Service: May – Nov 2026</li><li>Storefront build: Aug – Nov 2026</li><li>Launched Nov 2026; measuring now</li></ul></div>
+            <div><Label>Status</Label><ul><li>Live on the App Store (approved Nov 23) and Google Play</li><li>Ordering on the website from a phone</li><li>Improved weekly since launch</li></ul></div>
           </div>
   )
   return (
@@ -1293,9 +1378,9 @@ export default function StorefrontCase() {
           <h1 className="s2-title">From WhatsApp orders to the store’s own app</h1>
           <div>
           <p className="s2-sub">{TIGHT
-            ? 'Families were already ordering by text and through local drivers. A WhatsApp pilot proved the demand and showed where chat ordering stops working, so I designed the store’s own bilingual app: real prices, meat by weight, delivery or pickup.'
+            ? 'Families were already ordering by text. A WhatsApp pilot proved the demand and hit its limit, so I designed the store’s own bilingual app.'
             : 'Families were already ordering by text and through local drivers. I designed the bilingual app that lets them see prices, pick a weight and get it delivered, from the same store.'}</p>
-          <ul className="s2-tags" aria-label="Disciplines"><li>Service design</li><li>Mobile</li><li>Design system</li></ul>
+          {TIGHT ? null : <ul className="s2-tags" aria-label="Disciplines"><li>Service design</li><li>Mobile</li><li>Design system</li></ul>}
           </div>
           </div>
         </div>
@@ -1322,7 +1407,7 @@ export default function StorefrontCase() {
           <div className="s2-wide s2-short" aria-label="In short">
             <div><span className="s2-label">The problem</span><p>Families were already ordering from the store by text and through local drivers, checking out on other people’s loyalty numbers.</p></div>
             <div><span className="s2-label">What I did</span><p>Ran a WhatsApp pilot, then designed and built the store’s own bilingual app: real prices, meat by weight, delivery or pickup.</p></div>
-            <div><span className="s2-label">Where it stands</span><p>iPhone app in App Store review; Android approved and held for launch; the website is browse-only until launch.</p></div>
+            <div><span className="s2-label">Where it stands</span><p>Live on the App Store (approved Nov 23), Google Play and the website, and improved every week since launch.</p></div>
           </div>
         ) : null}
         {TIGHT ? null : <div className="s2-wide s2-meta-after">{meta}</div>}
@@ -1678,7 +1763,7 @@ export default function StorefrontCase() {
                 <dl>
                   <dt className="s2-label">We saw</dt><dd>Shoppers want the meat price before paying. Fixed-price packs answered that, but meant a second product list drifting from the register.</dd>
                   <dt className="s2-label">We considered</dt><dd>Keeping packs: simple prices, two catalogues to maintain.</dd>
-                  <dt className="s2-label">We chose</dt><dd>Pick a weight. The card holds the estimate plus 15%; the register charges the packed total and releases the rest.</dd>
+                  <dt className="s2-label">We chose</dt><dd>Pick a weight. The card holds the estimate plus 10%; the register charges the packed total and releases the rest.</dd>
                   <dt className="s2-label">The cost</dt><dd>The hold is bigger than the estimate, which changes what shoppers think they’re paying. Checkout says it once, before they pay:
                     <p className="s2-copy">“Meat and produce are weighed when packed. We hold $X on your card and charge only the exact total.”</p></dd>
                   {TIGHT ? null : <><dt className="s2-label">Status</dt><dd><div className="s2-status">{IDEAS ? <Stamp size={26} /> : null}<span><i />Built</span><span><i />Test orders passed</span><span className="is-open"><i />Not tested with shoppers</span></div></dd></>}
@@ -1788,33 +1873,55 @@ export default function StorefrontCase() {
       </Chapter>
 
       {/* 06 */}
-      <Chapter id="outcome" n="08" label="Status" title="Where it stands">
+      <Chapter id="outcome" n="06" label="Status" title="Where it stands">
         <div className="s2-wide">
           <div className="s2-three">
             <div>
               <h3>{IDEAS ? <Stamp size={30} /> : null}Release status</h3>
               <ul>
-                <li>The iPhone app, submitted November 10, 2026, is in App Store review.</li>
-                <li>The Android app is approved on Google Play and held for launch.</li>
-                <li>The website, <a href="https://shop.labodegacalhoun.com" target="_blank" rel="noopener noreferrer">shop.labodegacalhoun.com</a>, is browse-only. Orders run on test payments until launch.</li>
+                <li>The iPhone app is live, approved on the App Store on November 23, 2026.</li>
+                <li>The Android app is live on Google Play.</li>
+                <li>The website, <a href="https://shop.labodegacalhoun.com" target="_blank" rel="noopener noreferrer">shop.labodegacalhoun.com</a>, takes orders on a phone. On a computer, checkout hands off to the phone.</li>
               </ul>
             </div>
             <div>
-              <h3>Verified so far</h3>
+              <h3>Verified before launch</h3>
               <ul>
                 <li>Test orders covered delivery, pickup, a scheduled order, a declined card, every status change and a cancellation.</li>
-                <li>That shows the app works. It doesn’t show that customers understand it or will use it.</li>
+                <li>Every real order now records where it came from: the iPhone app, the Android app or the website.</li>
               </ul>
             </div>
             <div>
-              <h3>Next validation</h3>
+              <h3>What we measure now</h3>
               <ul>
-                <li><b>Can customers order?</b> Checkout completion, split by orders with and without weighed items.</li>
-                <li><b>Do they understand the price?</b> Watch shoppers explain the hold; record final-price differences.</li>
-                <li><b>Can the store keep up?</b> Orders ready in their window, and the calls and swaps it took.</li>
+                <li><b>Can customers order?</b> Checkouts started against orders placed, and why each one that didn’t go through stopped.</li>
+                <li><b>Do they understand the price?</b> Final totals after weighing, and refunds of the hold.</li>
+                <li><b>Can the store keep up?</b> Orders ready in their window, and the swaps it took.</li>
+                <li><b>What’s missing?</b> Searches with no results, and the requests that follow.</li>
               </ul>
             </div>
           </div>
+          <p className="s2-note">Results after a few weeks of real orders.</p>
+        </div>
+        <div className="s2-wide s2-block">
+          <Label>What the first week showed, Nov 24 – 29</Label>
+          <ul className="s2-list" style={{ marginTop: 16 }}>
+            <li><b>Most people never got past Home.</b> Of 46 people who opened the app, 12 added something, 9 signed in, 6 started checkout and 2 ordered. Most of the 34 who added nothing only saw Home, and the free first delivery sat in a card near the bottom. On Nov 29 the offer moved to the top of Home for anyone who hasn’t ordered.</li>
+            <li><b>Some shoppers got close and didn’t come back.</b> Recordings showed carts left on the last screen. Home now shows “Your cart is waiting” for a cart from an earlier visit.</li>
+            <li><b>Parts of it couldn’t be measured.</b> The offer pop-up sent nothing, and our own test orders were counted as customers. Now the pop-up, every “Get the app” tap and each link’s source are counted, and the store’s own phones are left out.</li>
+          </ul>
+          <p className="s2-note">A small sample: several early iPhone users were Apple’s reviewers. These are clues, not proof. The Nov 29 changes get their first read a week later.</p>
+        </div>
+        <div className="s2-wide s2-block">
+          <Label>After launch, Nov 23 – 30</Label>
+          <ul className="s2-list" style={{ marginTop: 16 }}>
+            <li><b>The customer decides when something goes wrong.</b> If items run out, a card is declined, the driver is late or can’t get in, the order screen asks the shopper what to do instead of staff calling.</li>
+            <li><b>The price matches the register.</b> A price change at the register reaches the app straight away, with no release. Weighed items hold 10% extra at checkout and refund the rest. In-store receipts sit next to online orders.</li>
+            <li><b>Getting people into the app.</b> The first delivery is free in the app only, once per phone. Phone browsers get a Get the app bar, and “Not now” brings the offer back a day later. Every app link carries its source, so ads, QR codes and the register can be compared.</li>
+            <li><b>Search showed what was missing.</b> A search with no results takes a request and alerts staff. The most-bought items came in next: 559 weekly sellers with pack photos, and three new departments.</li>
+            <li><b>Found on Google.</b> The shop is indexed, and Google’s free local listings show live prices and in-store stock.</li>
+            <li><b>Locked down.</b> A security review after launch added bot checks on sign-in codes, limits on the free first delivery, and staff refunds that need a signature.</li>
+          </ul>
         </div>
         <div className="s2-wide s2-block">
           <Label>What I’d do first next time</Label>
