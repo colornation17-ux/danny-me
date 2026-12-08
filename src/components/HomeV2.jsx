@@ -59,6 +59,7 @@ const shortStatus = (s = '') => {
   if (t.includes('pre-launch')) return 'pre-launch'
   if (t.includes('live pilot')) return 'live pilot'
   if (t.includes('pilot')) return 'pilot'
+  if (t.startsWith('live')) return 'live' // Dec 8: the online store launched (owner: "La Bodega online store is live")
   if (t.includes('production')) return 'in production'
   if (t.includes('shipped')) return 'shipped'
   return 'concept'

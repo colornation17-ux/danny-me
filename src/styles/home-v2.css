@@ -38,7 +38,7 @@
 .h2-tile__cap { position: absolute; left: 14px; right: 14px; bottom: 12px; display: flex; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 1.3; }
 .h2-tile__st { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .h2-tile__st i { display: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.h2-tile__st.is-live-pilot i, .h2-tile__st.is-shipped i, .h2-tile__st.is-pilot i, .h2-tile__st.is-in-production i, .h2-tile__st.is-pre-launch i, .h2-tile__st.is-used-daily i { display: inline-block; }
+.h2-tile__st.is-live-pilot i, .h2-tile__st.is-shipped i, .h2-tile__st.is-pilot i, .h2-tile__st.is-in-production i, .h2-tile__st.is-pre-launch i, .h2-tile__st.is-used-daily i, .h2-tile__st.is-live i { display: inline-block; }
 
 /* about: a colour panel with the line, the recommendation beside it */
 .h2-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
