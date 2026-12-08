@@ -111,7 +111,7 @@ export const featuredProjects: FeaturedProjectCard[] = [
     title: 'Lola',
     role: 'Design technologist',
     organization: 'La Bodega',
-    status: 'Live pilot',
+    status: 'Live · WhatsApp since May',
     timeline: 'May–Jul 2026',
     team: 'Solo product design and development',
     date: 'Jun 28, 2026',
