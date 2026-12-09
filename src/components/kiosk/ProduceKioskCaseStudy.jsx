@@ -307,6 +307,15 @@ export default function ProduceKioskCaseStudy() {
           </figure>
           <BarcodeDiagram />
         </div>
+        <Row title="At the register">
+          <p>A kiosk label for 2.5 lb of bananas at $0.59/lb, scanned at the register. It rings up at $1.48, the price on the label, and the shopper’s screen shows the same line.</p>
+        </Row>
+        <div className="cx-grid cx-grid--body">
+          <figure className="cx-fig cx-h">
+            <AutoVideo src={`${A}/at-the-register.mp4`} poster={`${A}/at-the-register-poster.jpg`} label="Phone video: a kiosk label for bananas, 2.5 lb at $0.59 per lb, $1.48; the register rings it up at $1.48 and the shopper’s screen shows the same line" />
+            <figcaption>Scanned at the register, Nov 2026: $1.48, as printed.</figcaption>
+          </figure>
+        </div>
       </Chapter>
 
       <Chapter id="states" n="05" label="Recovery" title="When something goes wrong">
