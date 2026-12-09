@@ -298,7 +298,8 @@ export default function ProduceKioskCaseStudy() {
           <Figure size="h" src={img('ui-piece.jpg')} alt="Four limes, 4 for $1.00, label ready to print" cap="Four limes: $1.00." />
         </div>
         <Row title="5. A label that carries the weight">
-          <p>A sticker on a tomato only says what it is. Our label also carries the weight, or the deal price, inside the barcode, so the register charges it in one scan, without weighing or looking anything up.</p>
+          <p>The goal was to weigh once, in the aisle. That raised a question: how does the register know what was weighed, and how much, without weighing it again? We put the weight inside the barcode. The label is an EAN-13 that holds the item code and the weight (<code>21 PPPPP WWWWW C</code>), a format Odoo already reads, so prices stay in Odoo and any scanner can ring it up, including the handheld used in line. Items sold by the piece, like 4 limes for $1, carry the price instead.</p>
+          <p>Testing found a gap: the store’s register code asked its own scale for every weighed item, and with nothing on the scale, it added nothing. A small Odoo add-on now trusts the label’s weight for these barcodes and leaves every other barcode as it was.</p>
         </Row>
         <div className="cx-grid cx-grid--body">
           <figure className="cx-fig cx-h">
